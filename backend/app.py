@@ -38,7 +38,9 @@ def ensure_ready():
             _ready = True
 
 
-app = FastAPI(title="Hotel Manager", docs_url=None, redoc_url=None, openapi_url=None)
+# FastAPI telemetry clashes with Vercel's built-in tracing, so it is switched off.
+app = FastAPI(title="Hotel Manager", docs_url=None, redoc_url=None, openapi_url=None,
+              telemetry={"tracing": False, "metrics": False, "logs": False})
 app.include_router(auth_router)
 app.include_router(hotel_router)
 app.include_router(res_router)
